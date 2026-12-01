@@ -59,6 +59,7 @@ pyperclip==1.8.2
 pyproject_hooks==1.0.0
 pytest==8.4.2
 python-dateutil==2.9.0.post0
+pytz==2026.6
 pywin32-ctypes==0.2.0
 PyYAML==6.0.3
 readme-renderer==37.2
@@ -80,8 +81,10 @@ trove-classifiers==2023.7.6
 twine==6.1.0
 typing_extensions==4.16.0
 tzdata==2026.1
+tzlocal==5.4.5
 urllib3==1.26.12
 userpath==1.8.0
+validators==0.36.0
 virtualenv==20.23.1
 webencodings==0.5.1
 Werkzeug==3.1.8

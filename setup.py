@@ -43,7 +43,10 @@ setup(
           'fasteners',
           'flask-security-too>=5.5.0',
           'flask-sqlalchemy>=3.0.5',
+          'pytz>=2022.1',
           'pyyaml',
+          'tzlocal>=4.2',
+          'validators>=0.20.0',
         ],
 
     # include data files as appropriate

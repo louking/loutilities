@@ -42,6 +42,9 @@ user_dbattrs = 'id,email,name,given_name,roles,interests,last_login_at,current_l
 user_formfields = 'rowid,email,name,given_name,roles,interests,last_login_at,current_login_at,last_login_ip,current_login_ip,login_count,active'.split(',')
 user_dbmapping = dict(zip(user_dbattrs, user_formfields))
 user_formmapping = dict(zip(user_formfields, user_dbattrs))
+# a pasted address can carry surrounding whitespace, which MySQL ignores when
+# comparing but other systems (e.g., Discourse) reject (louking/members#758)
+user_dbmapping['email'] = lambda formrow: formrow['email'].strip()
 
 user_formmapping['last_login_at'] = lambda dbrow: ymdtime.dt2asc(dbrow.last_login_at) if dbrow.last_login_at else ''
 user_formmapping['current_login_at'] = lambda dbrow: ymdtime.dt2asc(dbrow.current_login_at) if dbrow.current_login_at else ''
@@ -49,7 +52,7 @@ user_formmapping['current_login_at'] = lambda dbrow: ymdtime.dt2asc(dbrow.curren
 def user_validate(action, formdata):
     results = []
 
-    if formdata['email'] and not email(formdata['email']):
+    if formdata['email'] and not email(formdata['email'].strip()):
         results.append({ 'name' : 'email', 'status' : 'invalid email: correct format is like john.doe@example.com' })
 
     # check apps which user will have access to
@@ -103,7 +106,7 @@ class RolesPicker(DteDbRelationship):
         # these are the roles from the form, but limited to allowed_roles if not ROLE_SUPER_ADMIN
         resultroles = super().set(formrow)
         if not current_user.has_role(ROLE_SUPER_ADMIN):
-            theuser = User.query.filter_by(email=formrow['email']).one_or_none()
+            theuser = User.query.filter_by(email=formrow['email'].strip()).one_or_none()
             allowed_roles = self.allowed_roles()
             if theuser:
                 otherroles = [r for r in theuser.roles if r not in allowed_roles]
@@ -172,7 +175,7 @@ class UserCrudApi(DbCrudApiRolePermissions):
         :return:
         '''
         # create the user
-        email = formdata['email']
+        email = formdata['email'].strip()
         name = formdata['name']
         given_name = formdata['given_name']
         roles = [Role.query.filter_by(id=id).one() for id in formdata['roles']['id'].split(SEPARATOR)]
