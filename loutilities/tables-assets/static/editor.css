@@ -5,3 +5,12 @@
   font-weight: bold;
 }
 
+
+/******************************************/
+/* field errors                           */
+/******************************************/
+/* the DataTables 2.x jqueryui bundle uses these for field errors but doesn't define them (#122) */
+:root {
+  --dte-field-error_color: #b11f1f;
+  --dte-field-input_border: 1px solid #b11f1f;
+}
